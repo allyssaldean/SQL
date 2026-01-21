@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin - Add New Event</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Lexend -->
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#135bec",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101622",
+            },
+            fontFamily: {
+              "display": ["Lexend"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0d121b] dark:text-white transition-colors duration-300">
+<div class="relative flex h-screen w-full max-w-[480px] mx-auto flex-col bg-background-light dark:bg-background-dark overflow-x-hidden border-x border-gray-200 dark:border-gray-800">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-10 flex items-center bg-white/80 dark:bg-background-dark/80 backdrop-blur-md p-4 border-b border-gray-100 dark:border-gray-800 justify-between">
+<div class="text-[#4c669a] flex size-12 shrink-0 items-center cursor-pointer">
+<span class="material-symbols-outlined">close</span>
+</div>
+<h2 class="text-[#0d121b] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Add New Event</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="text-primary text-base font-bold leading-normal tracking-[0.015em] shrink-0">Save</button>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto pb-10">
+<!-- Section: Event Details -->
+<div class="px-4 pt-6">
+<p class="text-xs font-bold uppercase tracking-wider text-[#4c669a] mb-2 px-1">Event Basics</p>
+<div class="bg-white dark:bg-[#1a2133] rounded-xl overflow-hidden border border-[#cfd7e7] dark:border-gray-700">
+<!-- Title TextField -->
+<div class="flex flex-col p-4 border-b border-[#cfd7e7] dark:border-gray-700">
+<label class="flex flex-col w-full">
+<p class="text-[#0d121b] dark:text-gray-200 text-sm font-medium leading-normal pb-1">Event Title</p>
+<input class="form-input flex w-full border-none bg-transparent p-0 text-[#0d121b] dark:text-white focus:ring-0 text-base font-normal leading-normal placeholder:text-[#4c669a]/50" placeholder="e.g., Varsity Football vs Central" value=""/>
+</label>
+</div>
+<!-- Category TextField (Select) -->
+<div class="flex flex-col p-4">
+<label class="flex flex-col w-full">
+<p class="text-[#0d121b] dark:text-gray-200 text-sm font-medium leading-normal pb-1">Category</p>
+<div class="relative">
+<select class="form-select w-full border-none bg-transparent p-0 pr-8 text-[#0d121b] dark:text-white focus:ring-0 text-base font-normal appearance-none">
+<option disabled="" selected="" value="">Select Category</option>
+<option value="varsity-football">Varsity Football</option>
+<option value="jv-volleyball">JV Volleyball</option>
+<option value="general">General Campus</option>
+<option value="academic">Academic</option>
+</select>
+<span class="material-symbols-outlined absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none text-[#4c669a]">unfold_more</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Section: Schedule -->
+<div class="px-4 pt-8">
+<p class="text-xs font-bold uppercase tracking-wider text-[#4c669a] mb-2 px-1">Date &amp; Time</p>
+<div class="bg-white dark:bg-[#1a2133] rounded-xl border border-[#cfd7e7] dark:border-gray-700">
+<!-- CalendarPicker Content (Simplified for Form) -->
+<div class="p-4 border-b border-[#cfd7e7] dark:border-gray-700">
+<div class="flex items-center justify-between mb-2">
+<span class="text-sm font-medium text-gray-500 dark:text-gray-400">Select Date</span>
+<span class="text-sm font-bold text-primary bg-primary/10 px-2 py-1 rounded">Sept 5, 2024</span>
+</div>
+<div class="calendar-mini py-2">
+<div class="flex items-center justify-between mb-4">
+<button class="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<p class="text-sm font-bold">September 2024</p>
+<button class="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+<div class="grid grid-cols-7 text-center text-[10px] font-bold text-gray-400 mb-2">
+<div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+</div>
+<div class="grid grid-cols-7 gap-1">
+<!-- Calendar Row (Example) -->
+<div class="h-8 flex items-center justify-center text-xs opacity-0"></div>
+<div class="h-8 flex items-center justify-center text-xs opacity-0"></div>
+<div class="h-8 flex items-center justify-center text-xs opacity-0"></div>
+<div class="h-8 flex items-center justify-center text-xs">1</div>
+<div class="h-8 flex items-center justify-center text-xs">2</div>
+<div class="h-8 flex items-center justify-center text-xs">3</div>
+<div class="h-8 flex items-center justify-center text-xs">4</div>
+<div class="h-8 flex items-center justify-center text-xs rounded-full bg-primary text-white font-bold">5</div>
+<div class="h-8 flex items-center justify-center text-xs">6</div>
+<div class="h-8 flex items-center justify-center text-xs">7</div>
+<div class="h-8 flex items-center justify-center text-xs">8</div>
+<div class="h-8 flex items-center justify-center text-xs">9</div>
+<div class="h-8 flex items-center justify-center text-xs">10</div>
+<div class="h-8 flex items-center justify-center text-xs">11</div>
+</div>
+</div>
+</div>
+<!-- Time Pickers (WheelPicker style) -->
+<div class="grid grid-cols-2">
+<div class="p-4 border-r border-[#cfd7e7] dark:border-gray-700">
+<p class="text-[#0d121b] dark:text-gray-200 text-xs font-medium leading-normal pb-2">Start Time</p>
+<div class="flex bg-gray-50 dark:bg-[#101622] rounded-lg p-1">
+<div class="flex-1 flex flex-col text-center">
+<span class="text-[10px] text-gray-400">06</span>
+<span class="text-sm font-bold text-primary">07</span>
+<span class="text-[10px] text-gray-400">08</span>
+</div>
+<div class="flex-1 flex flex-col text-center border-l border-gray-200 dark:border-gray-800">
+<span class="text-[10px] text-gray-400">00</span>
+<span class="text-sm font-bold text-primary">30</span>
+<span class="text-[10px] text-gray-400">45</span>
+</div>
+</div>
+</div>
+<div class="p-4">
+<p class="text-[#0d121b] dark:text-gray-200 text-xs font-medium leading-normal pb-2">End Time</p>
+<div class="flex bg-gray-50 dark:bg-[#101622] rounded-lg p-1">
+<div class="flex-1 flex flex-col text-center">
+<span class="text-[10px] text-gray-400">08</span>
+<span class="text-sm font-bold text-primary">09</span>
+<span class="text-[10px] text-gray-400">10</span>
+</div>
+<div class="flex-1 flex flex-col text-center border-l border-gray-200 dark:border-gray-800">
+<span class="text-[10px] text-gray-400">15</span>
+<span class="text-sm font-bold text-primary">30</span>
+<span class="text-[10px] text-gray-400">45</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Location & Description -->
+<div class="px-4 pt-8">
+<p class="text-xs font-bold uppercase tracking-wider text-[#4c669a] mb-2 px-1">Location &amp; Info</p>
+<div class="bg-white dark:bg-[#1a2133] rounded-xl border border-[#cfd7e7] dark:border-gray-700 divide-y divide-[#cfd7e7] dark:divide-gray-700">
+<div class="p-4">
+<label class="flex flex-col w-full">
+<p class="text-[#0d121b] dark:text-gray-200 text-sm font-medium leading-normal pb-1">Location</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#4c669a] text-lg">location_on</span>
+<input class="form-input flex-1 border-none bg-transparent p-0 text-[#0d121b] dark:text-white focus:ring-0 text-base font-normal placeholder:text-[#4c669a]/50" placeholder="Main Gymnasium / South Field"/>
+</div>
+</label>
+</div>
+<div class="p-4">
+<label class="flex flex-col w-full">
+<p class="text-[#0d121b] dark:text-gray-200 text-sm font-medium leading-normal pb-1">Description</p>
+<textarea class="form-textarea w-full border-none bg-transparent p-0 text-[#0d121b] dark:text-white focus:ring-0 text-base font-normal resize-none placeholder:text-[#4c669a]/50" placeholder="Add additional event details, ticketing info, or special instructions..." rows="3"></textarea>
+</label>
+</div>
+</div>
+</div>
+<!-- Section: Notifications -->
+<div class="px-4 pt-8">
+<div class="bg-white dark:bg-[#1a2133] rounded-xl border border-[#cfd7e7] dark:border-gray-700 p-4">
+<div class="flex items-center justify-between">
+<div class="flex flex-col gap-0.5 pr-4">
+<p class="text-[#0d121b] dark:text-white text-base font-bold leading-tight">Send Push Notification</p>
+<p class="text-[#4c669a] text-xs leading-normal">Alert all subscribers immediately when saved.</p>
+</div>
+<!-- Toggle component mimicking UISwitch -->
+<div class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-primary">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</div>
+</div>
+</div>
+</div>
+<div class="h-10"></div>
+</main>
+<!-- Bottom Tab Bar Placeholder (iOS Style) -->
+<div class="mt-auto bg-white/90 dark:bg-background-dark/90 backdrop-blur-md border-t border-gray-100 dark:border-gray-800 px-8 py-3 flex justify-between items-center text-[#4c669a]">
+<div class="flex flex-col items-center gap-1 cursor-pointer">
+<span class="material-symbols-outlined text-2xl">calendar_month</span>
+<span class="text-[10px] font-medium">Calendar</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer text-primary">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="text-[10px] font-medium">Add Event</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+<span class="text-[10px] font-medium">Alerts</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer">
+<span class="material-symbols-outlined text-2xl">person</span>
+<span class="text-[10px] font-medium">Admin</span>
+</div>
+</div>
+<!-- iOS Home Indicator -->
+<div class="bg-white dark:bg-background-dark pb-2 flex justify-center">
+<div class="w-32 h-1.5 bg-gray-300 dark:bg-gray-700 rounded-full"></div>
+</div>
+</div>
+</body></html>
